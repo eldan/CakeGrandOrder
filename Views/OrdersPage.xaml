@@ -1,0 +1,155 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="CakeGrandOrder.Views.OrdersPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    Title="OrdersPage">
+    <ContentPage.Resources />
+    <Grid RowDefinitions="Auto,*">
+        <Label Text="Here are your orders" />
+        <CollectionView Grid.Row="1" ItemsSource="{Binding OrderList}">
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <VerticalStackLayout Padding="10" Spacing="20">
+                        <Label Text="{Binding Date}" />
+
+                        <CollectionView ItemsSource="{Binding Cakes}">
+                            <CollectionView.ItemTemplate>
+                                <DataTemplate>
+
+                                    <Grid ColumnDefinitions="*,*" RowDefinitions="*,*,*,*,*,*,*,*">
+                                        <Label Grid.Column="0" Text="{Binding CakeName}" />
+                                        <VerticalStackLayout Grid.Column="0" Spacing="10">
+                                            <BoxView
+                                                BackgroundColor="Brown"
+                                                HeightRequest="20"
+                                                IsVisible="{Binding B1}" />
+                                            <BoxView
+                                                BackgroundColor="Brown"
+                                                HeightRequest="20"
+                                                IsVisible="{Binding B2}" />
+                                            <BoxView
+                                                BackgroundColor="Brown"
+                                                HeightRequest="20"
+                                                IsVisible="{Binding B3}" />
+                                            <BoxView
+                                                BackgroundColor="MintCream"
+                                                HeightRequest="20"
+                                                IsVisible="{Binding W1}" />
+                                            <BoxView
+                                                BackgroundColor="MintCream"
+                                                HeightRequest="20"
+                                                IsVisible="{Binding W2}" />
+                                            <BoxView
+                                                BackgroundColor="MintCream"
+                                                HeightRequest="20"
+                                                IsVisible="{Binding W3}" />
+                                        </VerticalStackLayout>
+                                        <VerticalStackLayout Grid.Column="1" Spacing="10">
+
+                                            <Label
+                                                Grid.Row="1"
+                                                Grid.Column="0"
+                                                Text=" Price: "
+                                                VerticalOptions="Center" />
+                                            <Label
+                                                Grid.Row="1"
+                                                Grid.Column="1"
+                                                Text="{Binding Price}"
+                                                VerticalOptions="Center" />
+
+                                            <Label
+                                                Grid.Row="2"
+                                                Grid.Column="0"
+                                                Text=" Fat: "
+                                                VerticalOptions="Center" />
+                                            <Label
+                                                Grid.Row="2"
+                                                Grid.Column="1"
+                                                Text="{Binding Fat}"
+                                                VerticalOptions="Center" />
+
+                                            <Label
+                                                Grid.Row="3"
+                                                Grid.Column="0"
+                                                Text=" Sugar: "
+                                                VerticalOptions="Center" />
+                                            <Label
+                                                Grid.Row="3"
+                                                Grid.Column="1"
+                                                Text="{Binding Sugar}"
+                                                VerticalOptions="Center" />
+
+                                            <Label
+                                                Grid.Row="4"
+                                                Grid.Column="0"
+                                                Text=" CakeBase: "
+                                                VerticalOptions="Center" />
+                                            <Label
+                                                Grid.Row="4"
+                                                Grid.Column="1"
+                                                Text="{Binding CakeBase}"
+                                                VerticalOptions="Center" />
+
+                                            <Label
+                                                Grid.Row="5"
+                                                Grid.Column="0"
+                                                Text=" CakeFilling: "
+                                                VerticalOptions="Center" />
+                                            <Label
+                                                Grid.Row="5"
+                                                Grid.Column="1"
+                                                Text="{Binding CakeFilling}"
+                                                VerticalOptions="Center" />
+
+                                            <Label
+                                                Grid.Row="6"
+                                                Grid.Column="0"
+                                                Text=" BaseNum: "
+                                                VerticalOptions="Center" />
+                                            <Label
+                                                Grid.Row="6"
+                                                Grid.Column="1"
+                                                Text="{Binding BaseNum}"
+                                                VerticalOptions="Center" />
+
+                                            <Label
+                                                Grid.Row="7"
+                                                Grid.Column="0"
+                                                Text=" Construction: "
+                                                VerticalOptions="Center" />
+                                            <Label
+                                                Grid.Row="7"
+                                                Grid.Column="1"
+                                                Text="{Binding Construction}"
+                                                VerticalOptions="Center" />
+
+                                            <Label
+                                                Grid.Row="8"
+                                                Grid.Column="0"
+                                                Text=" Top: "
+                                                VerticalOptions="Center" />
+                                            <Label
+                                                Grid.Row="8"
+                                                Grid.Column="1"
+                                                Text="{Binding Top}"
+                                                VerticalOptions="Center" />
+
+                                            <Button
+                                                Grid.Row="9"
+                                                Grid.ColumnSpan="2"
+                                                Command="{Binding OrderDefaultCakeCommand}"
+                                                CommandParameter="{Binding .}"
+                                                Text="Reorder" />
+                                        </VerticalStackLayout>
+                                    </Grid>
+                                </DataTemplate>
+                            </CollectionView.ItemTemplate>
+                        </CollectionView>
+                    </VerticalStackLayout>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+    </Grid>
+
+</ContentPage>
